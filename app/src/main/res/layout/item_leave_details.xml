@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:id="@+id/llLeaveDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="4"
+        android:background="@drawable/background_14">
+
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            tools:text="Date"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="13sp"
+            android:fontFamily="@font/open_sans_semi_bold"/>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="40dp"
+            android:background="#ccd3dd"/>
+
+        <TextView
+            android:id="@+id/tvLeaveType"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            tools:text="Leave Type"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="13sp"
+            android:fontFamily="@font/open_sans_semi_bold"/>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="40dp"
+            android:background="#ccd3dd"/>
+
+
+        <TextView
+            android:id="@+id/tvSession"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            tools:text="Session"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="13sp"
+            android:fontFamily="@font/open_sans_semi_bold"/>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="40dp"
+            android:background="#ccd3dd"/>
+
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            tools:text="Status"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="13sp"
+            android:fontFamily="@font/open_sans_semi_bold"/>
+
+    </LinearLayout>
+
+</LinearLayout>
