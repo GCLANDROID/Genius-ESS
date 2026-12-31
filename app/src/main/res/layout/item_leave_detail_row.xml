@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="12dp"
+        android:weightSum="100">
+        <!-- Column 1: Date (+ optional Comp Off date) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="27"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvRowDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="28-Dec-26"
+                android:textColor="#0F172A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvRowCompOff"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="CO: 20-Dec-26"
+                android:textColor="#64748B"
+                android:textSize="9.5sp"
+                android:visibility="gone" />
+        </LinearLayout>
+        <!-- Column 2: Leave Type pill -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="16">
+            <TextView
+                android:id="@+id/tvRowType"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_leave_type_tag"
+                android:gravity="center"
+                android:minWidth="36dp"
+                android:paddingHorizontal="8dp"
+                android:text="CL"
+                android:textColor="#0B50B4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+        <!-- Column 3: Session -->
+        <TextView
+            android:id="@+id/tvRowSession"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="26"
+            android:gravity="center"
+            android:maxLines="2"
+            android:paddingHorizontal="4dp"
+            android:text="Full Day"
+            android:textColor="#0F172A"
+            android:textSize="11.5sp" />
+        <!-- Column 4: Status badge -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="31">
+            <TextView
+                android:id="@+id/tvRowStatus"
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:background="@drawable/bg_status_badge_red"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="Withdrawal"
+                android:textColor="#B91C1C"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+    <!-- Bottom divider (hide on last row) -->
+    <View
+        android:id="@+id/rowDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+</LinearLayout>

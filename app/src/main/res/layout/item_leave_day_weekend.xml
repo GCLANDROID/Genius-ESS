@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="46dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_day_row_weekend"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10dp">
+    <TextView
+        android:id="@+id/tvWeekendDate"
+        android:layout_width="82dp"
+        android:layout_height="26dp"
+        android:background="@drawable/bg_date_badge_red"
+        android:gravity="center"
+        android:text="02 Jan 27"
+        android:textColor="#FFFFFF"
+        android:textSize="11.5sp"
+        android:textStyle="bold" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Weekend"
+        android:textColor="#B91C1C"
+        android:textSize="12.5sp"
+        android:textStyle="bold" />
+</LinearLayout>

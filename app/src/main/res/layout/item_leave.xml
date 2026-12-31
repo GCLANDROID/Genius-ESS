@@ -1,4 +1,452 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<com.google.android.material.card.MaterialCardView
+
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:id="@+id/cardLeave"
+
+    android:layout_width="match_parent"
+
+    android:layout_height="wrap_content"
+
+    android:layout_marginBottom="12dp"
+
+    app:cardBackgroundColor="#FFFFFF"
+
+    app:cardCornerRadius="16dp"
+
+    app:cardElevation="4dp"
+
+    app:strokeColor="#E6ECF4"
+
+    app:strokeWidth="1dp">
+
+
+
+    <LinearLayout
+
+        android:layout_width="match_parent"
+
+        android:layout_height="wrap_content"
+
+        android:orientation="horizontal">
+
+
+
+        <!-- Left accent bar (PL: #059669, ML: #8B2FC9, CL: #F04E23) -->
+
+        <View
+
+            android:id="@+id/viewAccentBar"
+
+            android:layout_width="5dp"
+
+            android:layout_height="match_parent"
+
+            android:background="#059669" />
+
+
+
+        <LinearLayout
+
+            android:layout_width="0dp"
+
+            android:layout_height="wrap_content"
+
+            android:layout_weight="1"
+
+            android:orientation="vertical"
+
+            android:padding="14dp">
+
+
+
+            <!-- Top row: code badge, type + days, status capsule -->
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:gravity="center_vertical"
+
+                android:orientation="horizontal">
+
+
+
+                <FrameLayout
+
+                    android:id="@+id/viewCodeBox"
+
+                    android:layout_width="42dp"
+
+                    android:layout_height="42dp"
+
+                    android:background="@drawable/bg_code_box_pl">
+
+
+
+                    <TextView
+
+                        android:id="@+id/tvCode"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_gravity="center"
+
+                        android:text="PL"
+
+                        android:textColor="#047857"
+
+                        android:textSize="14sp"
+
+                        android:textStyle="bold" />
+
+                </FrameLayout>
+
+
+
+                <LinearLayout
+
+                    android:layout_width="0dp"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginStart="12dp"
+
+                    android:layout_weight="1"
+
+                    android:orientation="vertical">
+
+
+
+                    <TextView
+
+                        android:id="@+id/tvType"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        android:text="Privilege Leave"
+
+                        android:textColor="#0F172A"
+
+                        android:textSize="15sp"
+
+                        android:textStyle="bold" />
+
+
+
+                    <LinearLayout
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginTop="2dp"
+
+                        android:gravity="center_vertical"
+
+                        android:orientation="horizontal">
+
+
+
+                        <ImageView
+
+                            android:layout_width="13dp"
+
+                            android:layout_height="13dp"
+
+                            android:src="@drawable/ic_calendar"
+
+                            app:tint="#64748B" />
+
+
+
+                        <TextView
+
+                            android:id="@+id/tvDays"
+
+                            android:layout_width="wrap_content"
+
+                            android:layout_height="wrap_content"
+
+                            android:layout_marginStart="4dp"
+
+                            android:text="18.0 days"
+
+                            android:textColor="#64748B"
+
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+
+                <LinearLayout
+
+                    android:id="@+id/viewStatusBadge"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="26dp"
+
+                    android:background="@drawable/bg_status_applied"
+
+                    android:gravity="center_vertical"
+
+                    android:orientation="horizontal"
+
+                    android:paddingHorizontal="10dp">
+
+
+
+                    <View
+
+                        android:id="@+id/viewStatusDot"
+
+                        android:layout_width="6dp"
+
+                        android:layout_height="6dp"
+
+                        android:background="@drawable/bg_dot_emerald" />
+
+
+
+                    <TextView
+
+                        android:id="@+id/tvStatus"
+
+                        android:layout_width="wrap_content"
+
+                        android:layout_height="wrap_content"
+
+                        android:layout_marginStart="6dp"
+
+                        android:text="Applied"
+
+                        android:textColor="#047857"
+
+                        android:textSize="11sp"
+
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+
+            <!-- Date timeline bar -->
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="12dp"
+
+                android:gravity="center_vertical"
+
+                android:orientation="horizontal">
+
+
+
+                <TextView
+
+                    android:id="@+id/tvFromDate"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:text="17 Nov 2026"
+
+                    android:textColor="#1E293B"
+
+                    android:textSize="12sp"
+
+                    android:textStyle="bold" />
+
+
+
+                <View
+
+                    android:id="@+id/dotTimelineStart"
+
+                    android:layout_width="6dp"
+
+                    android:layout_height="6dp"
+
+                    android:layout_marginStart="8dp"
+
+                    android:background="@drawable/bg_dot_pl" />
+
+
+
+                <View
+
+                    android:layout_width="0dp"
+
+                    android:layout_height="1.5dp"
+
+                    android:layout_weight="1"
+
+                    android:background="#CBD5E1" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvDuration"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="20dp"
+
+                    android:background="@drawable/bg_duration_pill"
+
+                    android:gravity="center"
+
+                    android:paddingHorizontal="8dp"
+
+                    android:text="18.0 days"
+
+                    android:textColor="#475569"
+
+                    android:textSize="10sp"
+
+                    android:textStyle="bold" />
+
+
+
+                <View
+
+                    android:layout_width="0dp"
+
+                    android:layout_height="1.5dp"
+
+                    android:layout_weight="1"
+
+                    android:background="#CBD5E1" />
+
+
+
+                <View
+
+                    android:id="@+id/dotTimelineEnd"
+
+                    android:layout_width="6dp"
+
+                    android:layout_height="6dp"
+
+                    android:layout_marginEnd="8dp"
+
+                    android:background="@drawable/bg_dot_pl" />
+
+
+
+                <TextView
+
+                    android:id="@+id/tvToDate"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:text="01 Dec 2026"
+
+                    android:textColor="#1E293B"
+
+                    android:textSize="12sp"
+
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+
+
+            <!-- Action buttons -->
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="12dp"
+
+                android:orientation="horizontal">
+
+
+
+                <TextView
+
+                    android:id="@+id/btnViewDetails"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="34dp"
+
+                    android:background="@drawable/bg_btn_view_details"
+
+                    android:clickable="true"
+
+                    android:focusable="true"
+
+                    android:gravity="center"
+
+                    android:paddingHorizontal="14dp"
+
+                    android:text="View Details"
+
+                    android:textColor="#0B50B4"
+
+                    android:textSize="12sp"
+
+                    android:textStyle="bold" />
+
+
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+
+
+                <TextView
+                    android:id="@+id/btnWithdraw"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_btn_withdraw_2"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:text="Withdraw"
+                    android:textColor="#B91C1C"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+
+
+<!--
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -196,3 +644,4 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.cardview.widget.CardView>
+-->

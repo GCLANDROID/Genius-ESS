@@ -1,382 +1,980 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-
-    <LinearLayout
-        android:id="@+id/linearLayout6"
+    android:background="#F2F6FC"
+    android:orientation="vertical">
+    <!-- Curved Gradient Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerContainer"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:background="#0750c5"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="10dp"
-            android:padding="10dp"
-            android:src="@drawable/backimg"
-            app:tint="@color/white" />
-
-        <TextView
-            android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_leave_header_gradient"
+        android:elevation="6dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="18dp">
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_frosted_circle"
+            android:contentDescription="Back"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/baseline_arrow_back"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="#FFFFFF" />
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/open_sans_bold"
-            android:text="Apply Work &amp; On Duty"
-            android:textColor="@color/white"
-            android:textSize="17sp"/>
-    </LinearLayout>
-
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="10dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/btnBack"
+            app:layout_constraintEnd_toStartOf="@id/badgeNew"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintTop_toTopOf="@id/btnBack">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Apply Work &amp; Duty"
+                android:textColor="#FFFFFF"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Submit a new duty request"
+                android:textColor="#D6FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/badgeNew"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_pill_frosted"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="New"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/btnBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btnBack" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Scrollable Form -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayout6">
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="28dp">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="15dp">
+            android:paddingTop="14dp"
+            android:paddingBottom="24dp">
+            <!-- Employee Banner Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:background="@drawable/bg_card_white"
+                android:elevation="2dp"
+                android:layout_marginHorizontal="16dp"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="10dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/lldesign22">
-
+                android:orientation="horizontal"
+                android:padding="14dp">
                 <ImageView
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
-                    android:src="@drawable/usericon2"/>
-
-                <View
-                    android:layout_width="2dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="10dp"
-
-                    android:background="@color/white"/>
-
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:contentDescription="Employee"
+                    android:padding="11dp"
+                    android:src="@android:drawable/ic_menu_myplaces"
+                    app:tint="#0B50B4" />
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Work and Duty Requests for "
-                        android:fontFamily="@font/open_sans_bold"
-                        android:textColor="@color/white"
-                        android:textSize="18dp"
-                        android:layout_marginStart="10dp"/>
+                        android:text="EMPLOYEE"
+                        android:textColor="#64748B"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold" />
                     <TextView
+                        android:id="@+id/tvEmployeeInfo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Employee Name (20000154)"
-                        android:fontFamily="@font/open_sans_semi_bold"
-                        android:textColor="@color/white"
-                        android:textSize="17dp"
-                        android:layout_marginStart="10dp"/>
+                        android:layout_marginTop="2dp"
+                        android:text="Employee Name (ID)"
+                        android:textColor="#0F172A"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
-
-
-
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvApplicationType"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/lldesign23"
-                android:drawableEnd="@drawable/ic_arrow_drop_down"
-                android:fontFamily="@font/open_sans_semi_bold"
-                android:gravity="center_vertical"
-                android:paddingStart="10dp"
-                android:paddingEnd="5dp"
-                android:text="Select Work and Duty type" />
-
-            <Spinner
-                android:id="@+id/spLeaveType"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:visibility="invisible"/>
+            <!-- Card 1: Work & Duty Type -->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:layout_marginTop="10dp">
-
-                <TextView
-                    android:id="@+id/tvFromDate"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="1dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/lldesign23"
-                    android:drawableEnd="@drawable/ic_calendar_today"
-                    android:drawableTint="#7E7E7D"
-                    android:fontFamily="@font/open_sans_semi_bold"
-                    android:gravity="center"
-                    android:hint="From Date"
-                    android:paddingEnd="10dp" />
-
-                <TextView
-                    android:id="@+id/tvToDate"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:hint="To Date"
-                    android:gravity="center"
-                    android:layout_marginTop="1dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="5dp"
-                    android:paddingEnd="10dp"
-                    android:drawableEnd="@drawable/ic_calendar_today"
-                    android:drawableTint="#7E7E7D"
-                    android:fontFamily="@font/open_sans_semi_bold"
-                    android:background="@drawable/lldesign23"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/llTimeSelection"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:layout_marginTop="10dp">
-
-                <TextView
-                    android:id="@+id/tvFromTime"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="1dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/lldesign23"
-                    android:drawableEnd="@drawable/resize_clock_icon"
-                    android:drawableTint="#7E7E7D"
-                    android:fontFamily="@font/open_sans_semi_bold"
-                    android:gravity="center"
-                    android:hint="From Time"
-                    android:paddingEnd="10dp" />
-
-                <TextView
-                    android:id="@+id/tvToTime"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:hint="To Time"
-                    android:gravity="center"
-                    android:layout_marginTop="1dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="5dp"
-                    android:paddingEnd="10dp"
-                    android:drawableEnd="@drawable/resize_clock_icon"
-                    android:drawableTint="#7E7E7D"
-                    android:fontFamily="@font/open_sans_semi_bold"
-                    android:background="@drawable/lldesign23"/>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/llSession"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:layout_marginTop="10dp">
-
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card_white"
+                android:elevation="2dp"
+                android:layout_marginHorizontal="16dp"
+                android:orientation="vertical"
+                android:padding="14dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
-                    android:orientation="vertical">
-
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_accent_bar" />
                     <TextView
-                        android:id="@+id/tvFromSession"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="WORK &amp; DUTY TYPE"
+                        android:textColor="#475569"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:id="@+id/layoutTypeDropdown"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="1dp"
-                        android:background="@drawable/lldesign23"
-                        android:drawableEnd="@drawable/ic_arrow_drop_down"
-                        android:drawableTint="#7E7E7D"
-                        android:fontFamily="@font/open_sans_semi_bold"
-                        android:gravity="center"
-                        android:hint="From Session"
-                        android:paddingEnd="10dp" />
+                        android:layout_height="46dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_field_box"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <TextView
+                            android:id="@+id/tvSelectedType"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Select Work and Duty type"
+                            android:textColor="#8E95A0"
+                            android:textSize="15sp" />
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/arrow_down_float"
+                            app:tint="#64748B" />
+                    </LinearLayout>
                     <Spinner
-                        android:id="@+id/spFromSession"
+                        android:id="@+id/spLeaveType"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:visibility="invisible"/>
                 </LinearLayout>
 
+            </LinearLayout>
+            <!-- Card 2: Schedule (disabled until type selected) -->
+            <LinearLayout
+                android:id="@+id/cardSchedule"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.45"
+                android:background="@drawable/bg_card_white"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="16dp"
+                android:padding="14dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginStart="5dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_accent_bar" />
                     <TextView
-                        android:id="@+id/tvToSession"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="SCHEDULE"
+                        android:textColor="#475569"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <!-- Comp Off Date (visible only when ID == 20) -->
+                <LinearLayout
+                    android:id="@+id/layoutCompOffDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_field_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:id="@+id/tvCompOffDate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Comp Off Date"
+                        android:textColor="#8E95A0"
+                        android:textSize="15sp" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@android:drawable/ic_menu_my_calendar"
+                        app:tint="#0B50B4" />
+                </LinearLayout>
+                <!-- From Date / To Date -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:id="@+id/layoutFromDate"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_field_box"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <TextView
+                            android:id="@+id/tvFromDate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="From Date"
+                            android:textColor="#8E95A0"
+                            android:textSize="14sp" />
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_my_calendar"
+                            app:tint="#0B50B4" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layoutToDate"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_field_box"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <TextView
+                            android:id="@+id/tvToDate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="To Date"
+                            android:textColor="#8E95A0"
+                            android:textSize="14sp" />
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_my_calendar"
+                            app:tint="#0B50B4" />
+                    </LinearLayout>
+                </LinearLayout>
+                <!-- From Time/Session & To Time/Session -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:id="@+id/layoutFromTime"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_field_box"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <TextView
+                            android:id="@+id/tvFromTime"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="From Time"
+                            android:textColor="#8E95A0"
+                            android:textSize="14sp" />
+                        <ImageView
+                            android:id="@+id/ivFromTimeIcon"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_recent_history"
+                            app:tint="#64748B" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layoutToTime"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_field_box"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp">
+                        <TextView
+                            android:id="@+id/tvToTime"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="To Time"
+                            android:textColor="#8E95A0"
+                            android:textSize="14sp" />
+                        <ImageView
+                            android:id="@+id/ivToTimeIcon"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@android:drawable/ic_menu_recent_history"
+                            app:tint="#64748B" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Card 3: Reason & Attachment -->
+            <LinearLayout
+                android:id="@+id/cardReason"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.45"
+                android:background="@drawable/bg_card_white"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:layout_marginHorizontal="16dp"
+                android:padding="14dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_accent_bar" />
+                    <TextView
+                        android:id="@+id/tvReasonTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="REASON *"
+                        android:textColor="#475569"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <EditText
+                    android:id="@+id/etReason"
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_field_box"
+                    android:gravity="top|start"
+                    android:hint="Enter reason for work &amp; duty"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:padding="12dp"
+                    android:textColor="#0F172A"
+                    android:textColorHint="#8E95A0"
+                    android:textSize="14.5sp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Attach Document (PDF or Image)"
+                    android:textColor="#334155"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <LinearLayout
+                    android:id="@+id/layoutAttachDocument"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_upload_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_menu_upload"
+                        app:tint="#0B50B4" />
+                    <TextView
+                        android:id="@+id/tvAttachedDocument"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:ellipsize="middle"
+                        android:singleLine="true"
+                        android:text="Tap here to attach document"
+                        android:textColor="#8E95A0"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Card 4: CC Emails & Alternate Phone -->
+            <LinearLayout
+                android:id="@+id/cardContact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:alpha="0.45"
+                android:layout_marginHorizontal="16dp"
+                android:background="@drawable/bg_card_white"
+                android:elevation="2dp"
+                android:orientation="vertical"
+                android:padding="14dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <View
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_accent_bar" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="CC &amp; CONTACT"
+                        android:textColor="#475569"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="CC Application To"
+                    android:textColor="#334155"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <!--<LinearLayout
+                    android:id="@+id/ccRowsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <EditText
+                            android:id="@+id/etInitialCcEmail"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_field_box"
+                            android:hint="Enter email address"
+                            android:inputType="textEmailAddress"
+                            android:maxLines="1"
+                            android:paddingHorizontal="12dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#8E95A0"
+                            android:textSize="15sp" />
+                        <ImageButton
+                            android:id="@+id/btnInitialDeleteCc"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:layout_marginStart="10dp"
+                            android:background="@drawable/bg_delete_red"
+                            android:contentDescription="Clear email"
+                            android:src="@android:drawable/ic_menu_delete"
+                            app:tint="#FFFFFF" />
+                    </LinearLayout>
+                </LinearLayout>-->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCCApplication"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+                <Button
+                    android:id="@+id/btnAddCc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_add_cc_button"
+                    android:paddingHorizontal="16dp"
+                    android:text="+ Add CC"
+                    android:textAllCaps="false"
+                    android:textColor="#0B50B4"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Alternate Phone Number"
+                    android:textColor="#334155"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/etAlternatePhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_field_box"
+                    android:hint="Enter alternate phone"
+                    android:inputType="phone"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#0F172A"
+                    android:textColorHint="#8E95A0"
+                    android:textSize="15sp" />
+            </LinearLayout>
+            <!-- Submit Button -->
+            <LinearLayout
+                android:id="@+id/btnSubmitContainer"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:alpha="0.45"
+                android:layout_marginHorizontal="16dp"
+                android:background="@drawable/bg_submit_teal_gradient"
+                android:clickable="true"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@android:drawable/ic_menu_send"
+                    app:tint="#FFFFFF" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Submit Request"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+
+
+
+
+
+    <!--
+    <?xml version="1.0" encoding="utf-8"?>
+    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+        <LinearLayout
+            android:id="@+id/linearLayout6"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="#0750c5"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:padding="10dp"
+                android:src="@drawable/backimg"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/open_sans_bold"
+                android:text="Apply Work &amp; On Duty"
+                android:textColor="@color/white"
+                android:textSize="17sp"/>
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/linearLayout6">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="10dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/lldesign22">
+
+                    <ImageView
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:src="@drawable/usericon2"/>
+
+                    <View
+                        android:layout_width="2dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+
+                        android:background="@color/white"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Work and Duty Requests for "
+                            android:fontFamily="@font/open_sans_bold"
+                            android:textColor="@color/white"
+                            android:textSize="18dp"
+                            android:layout_marginStart="10dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Employee Name (20000154)"
+                            android:fontFamily="@font/open_sans_semi_bold"
+                            android:textColor="@color/white"
+                            android:textSize="17dp"
+                            android:layout_marginStart="10dp"/>
+                    </LinearLayout>
+
+
+
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvApplicationType"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/lldesign23"
+                    android:drawableEnd="@drawable/ic_arrow_drop_down"
+                    android:fontFamily="@font/open_sans_semi_bold"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="5dp"
+                    android:text="Select Work and Duty type" />
+
+                <Spinner
+                    android:id="@+id/spLeaveType"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:visibility="invisible"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/tvFromDate"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
-                        android:hint="To Session"
+                        android:layout_marginTop="1dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/lldesign23"
+                        android:drawableEnd="@drawable/ic_calendar_today"
+                        android:drawableTint="#7E7E7D"
+                        android:fontFamily="@font/open_sans_semi_bold"
+                        android:gravity="center"
+                        android:hint="From Date"
+                        android:paddingEnd="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvToDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="To Date"
                         android:gravity="center"
                         android:layout_marginTop="1dp"
                         android:layout_weight="1"
+                        android:layout_marginStart="5dp"
                         android:paddingEnd="10dp"
-                        android:drawableEnd="@drawable/ic_arrow_drop_down"
+                        android:drawableEnd="@drawable/ic_calendar_today"
                         android:drawableTint="#7E7E7D"
                         android:fontFamily="@font/open_sans_semi_bold"
                         android:background="@drawable/lldesign23"/>
-
-                    <Spinner
-                        android:id="@+id/spToSession"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:visibility="invisible"/>
                 </LinearLayout>
 
-            </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/llTimeSelection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginTop="10dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/reason"
-                android:layout_marginTop="30dp"
-                android:textSize="13sp"
-                android:fontFamily="@font/open_sans_semi_bold"/>
+                    <TextView
+                        android:id="@+id/tvFromTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="1dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/lldesign23"
+                        android:drawableEnd="@drawable/resize_clock_icon"
+                        android:drawableTint="#7E7E7D"
+                        android:fontFamily="@font/open_sans_semi_bold"
+                        android:gravity="center"
+                        android:hint="From Time"
+                        android:paddingEnd="10dp" />
 
-            <EditText
-                android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_marginTop="5dp"
-                android:hint="Reason..."
-                android:fontFamily="@font/open_sans_semi_bold"
-                android:paddingHorizontal="7dp"
-                android:paddingVertical="7dp"
-                android:gravity="top|left"
-                android:textSize="14sp"
-                android:background="@drawable/lldesign23"/>
+                    <TextView
+                        android:id="@+id/tvToTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:hint="To Time"
+                        android:gravity="center"
+                        android:layout_marginTop="1dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="5dp"
+                        android:paddingEnd="10dp"
+                        android:drawableEnd="@drawable/resize_clock_icon"
+                        android:drawableTint="#7E7E7D"
+                        android:fontFamily="@font/open_sans_semi_bold"
+                        android:background="@drawable/lldesign23"/>
+                </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Upload Document (.pdf,.jpg,.png,.jpeg)"
-                android:layout_marginTop="10dp"
-                android:textSize="13sp"
-                android:fontFamily="@font/open_sans_semi_bold"/>
+                <LinearLayout
+                    android:id="@+id/llSession"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:layout_marginTop="10dp">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:text="Tap here to attach document"
-                android:gravity="center"
-                android:layout_marginTop="5dp"
-                android:layout_weight="1.3"
-                android:fontFamily="@font/open_sans_regular"
-                android:background="@drawable/lldesign23"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CC Application to"
-                android:layout_marginTop="10dp"
-                android:textSize="13sp"
-                android:fontFamily="@font/open_sans_semi_bold"/>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCCApplication"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                android:weightSum="2">
+                        <TextView
+                            android:id="@+id/tvFromSession"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:layout_marginTop="1dp"
+                            android:background="@drawable/lldesign23"
+                            android:drawableEnd="@drawable/ic_arrow_drop_down"
+                            android:drawableTint="#7E7E7D"
+                            android:fontFamily="@font/open_sans_semi_bold"
+                            android:gravity="center"
+                            android:hint="From Session"
+                            android:paddingEnd="10dp" />
+                        <Spinner
+                            android:id="@+id/spFromSession"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:visibility="invisible"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="5dp">
+                        <TextView
+                            android:id="@+id/tvToSession"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:hint="To Session"
+                            android:gravity="center"
+                            android:layout_marginTop="1dp"
+                            android:layout_weight="1"
+                            android:paddingEnd="10dp"
+                            android:drawableEnd="@drawable/ic_arrow_drop_down"
+                            android:drawableTint="#7E7E7D"
+                            android:fontFamily="@font/open_sans_semi_bold"
+                            android:background="@drawable/lldesign23"/>
+
+                        <Spinner
+                            android:id="@+id/spToSession"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:visibility="invisible"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reason"
+                    android:layout_marginTop="30dp"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/open_sans_semi_bold"/>
+
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="5dp"
+                    android:hint="Reason..."
+                    android:fontFamily="@font/open_sans_semi_bold"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="7dp"
+                    android:gravity="top|left"
+                    android:textSize="14sp"
+                    android:background="@drawable/lldesign23"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Upload Document (.pdf,.jpg,.png,.jpeg)"
+                    android:layout_marginTop="10dp"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/open_sans_semi_bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="Tap here to attach document"
+                    android:gravity="center"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1.3"
+                    android:fontFamily="@font/open_sans_regular"
+                    android:background="@drawable/lldesign23"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CC Application to"
+                    android:layout_marginTop="10dp"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/open_sans_semi_bold"/>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCCApplication"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    android:weightSum="2">
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="5dp"
+                        android:hint="Enter email address"
+                        android:fontFamily="@font/open_sans_regular"
+                        android:paddingHorizontal="7dp"
+                        android:paddingVertical="7dp"
+                        android:gravity="center_vertical"
+                        android:textSize="14sp"
+                        android:layout_weight=".3"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/lldesign23" />
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.7"
+                        android:padding="15dp"
+                        android:layout_marginVertical="1.5dp"
+                        android:src="@drawable/deleteicon1"
+                        android:background="@drawable/lldesign24"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnCCMail"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:backgroundTint="#0750C5"
+                    android:textSize="16sp"
+                    android:text="+ Add CC Application"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/open_sans_bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/lldesign24"/>
+
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Alternate Phone"
+                    android:layout_marginTop="10dp"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/open_sans_semi_bold"/>
+
                 <EditText
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_marginTop="5dp"
-                    android:hint="Enter email address"
+                    android:hint="Alternate Phone"
                     android:fontFamily="@font/open_sans_regular"
                     android:paddingHorizontal="7dp"
                     android:paddingVertical="7dp"
                     android:gravity="center_vertical"
                     android:textSize="14sp"
-                    android:layout_weight=".3"
-                    android:layout_marginEnd="10dp"
                     android:background="@drawable/lldesign23" />
-                <ImageView
+
+                <Button
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.7"
-                    android:padding="15dp"
-                    android:layout_marginVertical="1.5dp"
-                    android:src="@drawable/deleteicon1"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="50dp"
+                    android:layout_marginTop="20dp"
+                    android:backgroundTint="#0750C5"
+                    android:textSize="18sp"
+                    android:text="Submit"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/open_sans_bold"
+                    android:textAllCaps="false"
                     android:background="@drawable/lldesign24"/>
+
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnCCMail"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="20dp"
-                android:backgroundTint="#0750C5"
-                android:textSize="16sp"
-                android:text="+ Add CC Application"
-                android:textColor="@color/white"
-                android:fontFamily="@font/open_sans_bold"
-                android:textAllCaps="false"
-                android:background="@drawable/lldesign24"/>
-
-
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Alternate Phone"
-                android:layout_marginTop="10dp"
-                android:textSize="13sp"
-                android:fontFamily="@font/open_sans_semi_bold"/>
-
-            <EditText
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="5dp"
-                android:hint="Alternate Phone"
-                android:fontFamily="@font/open_sans_regular"
-                android:paddingHorizontal="7dp"
-                android:paddingVertical="7dp"
-                android:gravity="center_vertical"
-                android:textSize="14sp"
-                android:background="@drawable/lldesign23" />
-
-            <Button
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginBottom="50dp"
-                android:layout_marginTop="20dp"
-                android:backgroundTint="#0750C5"
-                android:textSize="18sp"
-                android:text="Submit"
-                android:textColor="@color/white"
-                android:fontFamily="@font/open_sans_bold"
-                android:textAllCaps="false"
-                android:background="@drawable/lldesign24"/>
-
-        </LinearLayout>
-
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>-->
