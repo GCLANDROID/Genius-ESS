@@ -71,7 +71,7 @@ public class CCApplicationAdapter extends RecyclerView.Adapter<CCApplicationAdap
             public void onClick(View v) {
                 if (ccMailList.size() > 1){
                     if (from.equals("work_onduty")){
-                        ((WorkAndOnDutyApplicationActivity)context).removeCCMail(position);
+                        //((WorkAndOnDutyApplicationActivity)context).removeCCMail(position);
                     } else {
                         ((NewLeaveApplicationActivity)context).removeCCMail(position);
                     }

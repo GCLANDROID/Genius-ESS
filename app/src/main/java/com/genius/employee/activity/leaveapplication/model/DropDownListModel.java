@@ -1,8 +1,8 @@
 package com.genius.employee.activity.leaveapplication.model;
 
 public class DropDownListModel {
-    String Name;
-    long ID;
+    public String Name;
+    public long ID;
 
     public DropDownListModel(String name, long ID) {
         this.Name = name;

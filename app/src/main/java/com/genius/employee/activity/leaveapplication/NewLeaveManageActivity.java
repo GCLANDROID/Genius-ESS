@@ -2,19 +2,14 @@ package com.genius.employee.activity.leaveapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,8 +20,7 @@ import com.genius.employee.activity.leaveapplication.model.LeaveDetailsModel;
 import com.genius.employee.utility.Pref;
 import com.google.android.material.appbar.AppBarLayout;
 import com.genius.employee.R;
-import com.genius.employee.activity.leaveapplication.adapter.LeaveApplicationAdapter;
-import com.genius.employee.activity.leaveapplication.model.LeaveApplicationModel;
+import com.genius.employee.activity.leaveapplication.model.ViewLeaveItemModel;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -34,7 +28,7 @@ import java.util.ArrayList;
 
 public class NewLeaveManageActivity extends AppCompatActivity {
     //ActivityNewLeaveManageBinding binding;
-    ArrayList<LeaveApplicationModel> leaveList;
+    ArrayList<ViewLeaveItemModel> leaveList;
     ArrayList<LeaveDetailsModel> leaveDetailsList;
     RecyclerView rvLeave,rvLeaveDetails;
     DrawerLayout drawerMenu;

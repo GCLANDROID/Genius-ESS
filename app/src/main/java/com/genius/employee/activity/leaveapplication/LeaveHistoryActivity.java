@@ -1,14 +1,18 @@
 package com.genius.employee.activity.leaveapplication;
 
 import android.animation.ObjectAnimator;
+import android.app.ProgressDialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.AdapterView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -22,28 +26,167 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.drawable.DrawableCompat;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.common.Priority;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.genius.employee.Loader.CustomLoader;
 import com.genius.employee.R;
+import com.genius.employee.activity.leaveapplication.adapter.DropDownListAdapter;
 import com.genius.employee.activity.leaveapplication.model.BalanceItemModel;
+import com.genius.employee.activity.leaveapplication.model.DropDownListModel;
+import com.genius.employee.utility.APi;
 import com.genius.employee.utility.Pref;
 import com.google.android.material.card.MaterialCardView;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
 
 public class LeaveHistoryActivity extends AppCompatActivity {
+    private static final String TAG = "LeaveHistoryActivity";
     TextView tvHeaderBadge,tvEmployeeInfo,tvTotalLeft;
     LinearLayout containerCards;
     ArrayList<BalanceItemModel> items;
     Pref pref;
+    ProgressDialog progressBar;
+    ArrayList<DropDownListModel> dropDownList = new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setStatusBarColor(Color.parseColor("#093C9B"));
         setContentView(R.layout.activity_leave_history);
         initView();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         getLeaveDetailsApiCall();
-        bindLeaveDetailsData();
+    }
+
+    private void initView() {
+        pref = new Pref(LeaveHistoryActivity.this);
+        progressBar = new ProgressDialog(this);
+        progressBar.setCancelable(false);
+        progressBar.setMessage("Loading...");
+        tvHeaderBadge = findViewById(R.id.tvHeaderBadge);
+        tvEmployeeInfo = findViewById(R.id.tvEmployeeInfo);
+        tvTotalLeft = findViewById(R.id.tvTotalLeft);
+        containerCards = findViewById(R.id.containerCards);
+
+
+
+        int year = Calendar.getInstance().get(Calendar.YEAR);
+        tvHeaderBadge.setText("FY " + year);
+
+        String empName = pref.getEmpName();
+        String empId = pref.getEmpId();
+        tvEmployeeInfo.setText(empName + " (" + empId + ")");
+
+        findViewById(R.id.btnViewLeaveApplication).setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            startActivity(new Intent(this, LeaveDetailsActivity.class));
+        });
+
+        findViewById(R.id.btnApplyLeave).setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            startActivity(new Intent(this, NewLeaveApplicationActivity.class));
+        });
+    }
+
+
+
+    private void getLeaveDetailsApiCall() {
+        AndroidNetworking.get(APi.GET_ALL_LEAVE_DETAILS)
+                .addQueryParameter("CompanyID",pref.getCompanyID())
+                .addQueryParameter("EmployeeID",pref.getSecureEmpId())
+                .setPriority(Priority.HIGH)
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            Log.e(TAG, "GET_ALL_LEAVE_DETAILS: "+response.toString(4));
+                            if (response.optBoolean("responseStatus")) {
+                                JSONArray jsonArray = response.optJSONArray("responseData");
+                                items = new ArrayList<>();
+                                for (int i = 0; i < jsonArray.length(); i++) {
+                                    JSONObject jsonObject = jsonArray.optJSONObject(i);
+                                    if (jsonObject != null) {
+                                        long leaveID = jsonObject.optLong("LeaveTypeID");
+                                        String LeaveTypeName = jsonObject.optString("LeaveTypeName");
+                                        double openingLeave = jsonObject.optDouble("OpeningLeave");
+                                        double alliedLeave = jsonObject.optDouble("AlliedLeave");
+                                        double availableLeave = jsonObject.optDouble("AvalibleLeave");
+                                        if(LeaveTypeName.equals("CL")){
+                                            items.add(new BalanceItemModel(
+                                                    leaveID,
+                                                    "Casual Leave ("+LeaveTypeName+")",
+                                                    "Short personal leave",
+                                                    openingLeave, alliedLeave, availableLeave,
+                                                    R.drawable.ic_calendar,
+                                                    Color.parseColor("#F04E23"),
+                                                    Color.parseColor("#FFF1EC"),
+                                                    Color.parseColor("#F3E4DE"),
+                                                    Color.parseColor("#C2410C")
+                                            ));
+                                        } else if(LeaveTypeName.equals("ML")){
+                                            items.add(new BalanceItemModel(
+                                                    leaveID,
+                                                    "Medical Leave ("+LeaveTypeName+")",
+                                                    "Health & recovery",
+                                                    openingLeave, alliedLeave, availableLeave,
+                                                    R.drawable.ic_calendar, // swap with ic_calendar_plus if added
+                                                    Color.parseColor("#8B2FC9"),
+                                                    Color.parseColor("#F5EEFF"),
+                                                    Color.parseColor("#E7DFF6"),
+                                                    Color.parseColor("#6B21A8")
+                                            ));
+                                        } else if(LeaveTypeName.equals("PL")){
+                                            items.add(new BalanceItemModel(
+                                                    leaveID,
+                                                    "Privilege Leave ("+LeaveTypeName+")",
+                                                    "Planned annual leave",
+                                                    openingLeave, alliedLeave, availableLeave,
+                                                    R.drawable.ic_calendar, // swap with ic_calendar_check if added
+                                                    Color.parseColor("#059669"),
+                                                    Color.parseColor("#E9FAF3"),
+                                                    Color.parseColor("#D8F0E5"),
+                                                    Color.parseColor("#047857")
+                                            ));
+                                        } else {
+                                            items.add(new BalanceItemModel(
+                                                    leaveID,
+                                                    LeaveTypeName,
+                                                    "Some other leave",
+                                                    openingLeave, alliedLeave, availableLeave,
+                                                    R.drawable.ic_calendar, // swap with ic_calendar_check if added
+                                                    Color.parseColor("#059669"),
+                                                    Color.parseColor("#E9FAF3"),
+                                                    Color.parseColor("#D8F0E5"),
+                                                    Color.parseColor("#047857")
+                                            ));
+                                        }
+                                    }
+                                }
+                                bindLeaveDetailsData();
+                            }
+
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+
+                    @Override
+                    public void onError(ANError anError) {
+                        Log.e(TAG, "GET_ALL_LEAVE_DETAILS_error: "+anError.getErrorBody());
+                    }
+                });
     }
 
     private void bindLeaveDetailsData() {
@@ -118,65 +261,7 @@ public class LeaveHistoryActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
-        findViewById(R.id.btnViewLeaveApplication).setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            // startActivity(new Intent(this, ViewLeaveActivity.class));
-            Toast.makeText(this, "Open View Leave screen", Toast.LENGTH_SHORT).show();
-        });
 
-        findViewById(R.id.btnApplyLeave).setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            // startActivity(new Intent(this, ApplyLeaveActivity.class));
-            Toast.makeText(this, "Open Apply Leave screen", Toast.LENGTH_SHORT).show();
-        });
-    }
-
-    private void initView() {
-        pref = new Pref(LeaveHistoryActivity.this);
-        tvHeaderBadge = findViewById(R.id.tvHeaderBadge);
-        tvEmployeeInfo = findViewById(R.id.tvEmployeeInfo);
-        tvTotalLeft = findViewById(R.id.tvTotalLeft);
-        containerCards = findViewById(R.id.containerCards);
-
-        int year = Calendar.getInstance().get(Calendar.YEAR);
-        tvHeaderBadge.setText("FY " + year);
-
-        String empName = pref.getEmpName();
-        String empId = pref.getEmpId();
-        tvEmployeeInfo.setText(empName + " (" + empId + ")");
-    }
-    private void getLeaveDetailsApiCall() {
-        items = new ArrayList<>();
-        items.add(new BalanceItemModel(
-                "Casual Leave",
-                "Short personal leave",
-                4.00, 3.50, 0.50,
-                R.drawable.ic_calendar,
-                Color.parseColor("#F04E23"),
-                Color.parseColor("#FFF1EC"),
-                Color.parseColor("#F3E4DE"),
-                Color.parseColor("#C2410C")
-        ));
-        items.add(new BalanceItemModel(
-                "Medical Leave",
-                "Health & recovery",
-                4.00, 3.50, 0.50,
-                R.drawable.ic_calendar, // swap with ic_calendar_plus if added
-                Color.parseColor("#8B2FC9"),
-                Color.parseColor("#F5EEFF"),
-                Color.parseColor("#E7DFF6"),
-                Color.parseColor("#6B21A8")
-        ));
-        items.add(new BalanceItemModel(
-                "Privilege Leave",
-                "Planned annual leave",
-                12.00, 12.00, 0.00,
-                R.drawable.ic_calendar, // swap with ic_calendar_check if added
-                Color.parseColor("#059669"),
-                Color.parseColor("#E9FAF3"),
-                Color.parseColor("#D8F0E5"),
-                Color.parseColor("#047857")
-        ));
     }
 
     private void tintMutatedBackground(View view, int color) {

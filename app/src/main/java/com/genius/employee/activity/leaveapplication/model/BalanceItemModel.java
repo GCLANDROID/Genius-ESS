@@ -5,14 +5,22 @@ import androidx.annotation.DrawableRes;
 
 public class BalanceItemModel {
 
-    public final String title, subtitle;
-    public final double accumulated, taken, remaining;
+    long leaveID;
+    public String title, subtitle;
+    public double accumulated, taken, remaining;
     @DrawableRes
-    public final int iconRes;
+    public int iconRes;
     @ColorInt
-    public final int accentColor, softBg, borderColor, pillTextColor;
+    public int accentColor;
+    @ColorInt
+    public int softBg;
+    @ColorInt
+    public int borderColor;
+    @ColorInt
+    public int pillTextColor;
 
-    public BalanceItemModel(String title, String subtitle, double accumulated, double taken, double remaining, int iconRes, int accentColor, int softBg, int borderColor, int pillTextColor) {
+
+    public BalanceItemModel(long leaveID,String title, String subtitle, double accumulated, double taken, double remaining, int iconRes, int accentColor, int softBg, int borderColor, int pillTextColor) {
         this.title = title;
         this.subtitle = subtitle;
         this.accumulated = accumulated;
@@ -23,5 +31,6 @@ public class BalanceItemModel {
         this.softBg = softBg;
         this.borderColor = borderColor;
         this.pillTextColor = pillTextColor;
+        this.leaveID = leaveID;
     }
 }
