@@ -72,4 +72,23 @@ public class APi {
     public static String ADD_EXPERIENCE = baseurl2+"employment/add";
     public static String GET_EXPERIENCE =  baseurl2+"employment/history";
     public static String Employee_Consent =  "https://cloud.geniusconsultant.com/GeniusESS/api/v2/consent/employeeconsent";
+    //public static String Employee_Consent =  "http://171.16.1.194/GeniusESSMobile/api/v2/consent/employeeconsent";
+    public static String GET_CONSENT_HTML = "https://cloud.geniusconsultant.com/GeniusESS/api/v2/consent/html";
+    //public static String GET_CONSENT_HTML = "http://171.16.1.194/GeniusESSMobile/api/v2/consent/html";
+    public static String LOCAL_URL = "http://171.16.3.28/GeniusEAM/api/";
+    public static String LEAVE_TYPE_DROP_DOWN = LOCAL_URL+"AndroidLeaveApplication/LoadLeaveTypeDropdown";
+    public static String LEAVE_BALANCE_COUNT = LOCAL_URL+"AndroidLeaveApplication/GetSingleLeaveDetails";
+    public static String GET_SESSIONS_LIST = LOCAL_URL+"AndroidLeaveApplication/GetsessionsList";
+    public static String GET_ALL_LEAVE_DETAILS = LOCAL_URL+"AndroidLeaveHistory/LeaveTypes";
+    public static String GET_ALL_LOOK_UP_TYPE = LOCAL_URL+"AndroidWorkAndDuty/GetAllLookUpTypes";
+    public static String GET_EMPLOYEE_DETAILS = LOCAL_URL+"AndroidLeaveHistory/LoadLeaveHistoryDetails";
+    public static String LEAVE_SUBMISSION_VALIDATION = LOCAL_URL+"AndroidLeaveApplication/SubmissionValidation";
+    public static String SAVE_LEAVE_APPLICATION = LOCAL_URL+"AndroidLeaveApplication/AddLeaveApplication";
+    public static String VIEW_LEAVE_DETAILS = LOCAL_URL+"AndroidLeaveHistory/GetLeavetDetailsFormodal";
+    public static String GET_LEAVE_DOCUMENT = LOCAL_URL+"AndroidLeaveHistory/GetLeaveApplyNoteServiceDocs";
+    public static String LEAVE_WITHDRAWAL = LOCAL_URL+"AndroidLeaveHistory/Leavewithdrawal";
+    public static String CREATE_WORK_AND_DUTY_REQUEST = LOCAL_URL+"AndroidWorkAndDuty/CreateWorkAndDutyRequest";
+    public static String GET_ALL_LIST_WORK_AND_DUTY = LOCAL_URL+"AndroidWorkAndDuty/GetAllListWorkAndDuly";
+
+    public static String ERROR_MESSAGE ="Unable to process your request. Please contact the administrator for assistance.";
 }
